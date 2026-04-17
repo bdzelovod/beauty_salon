@@ -1,0 +1,62 @@
+﻿<Window x:Class="beauty_salon.Views.MyAppointmentsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Салон красоты - Мои записи" Height="660" Width="1080" Opacity="0">
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard>
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.28"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource PremiumCardStyle}" Padding="14">
+            <StackPanel>
+                <TextBlock Text="Мои записи" Style="{StaticResource HeaderTitleStyle}" FontSize="26"/>
+                <TextBlock Text="Фильтруйте записи и оплачивайте их одной кнопкой" Style="{StaticResource HeaderSubtitleStyle}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource PremiumToolbarStyle}" Padding="12" Margin="0,12,0,8">
+            <WrapPanel>
+                <TextBlock Text="С" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <DatePicker Width="170" SelectedDate="{Binding FilterFromDate}"/>
+                <TextBlock Text="По" VerticalAlignment="Center" Margin="14,0,6,0"/>
+                <DatePicker Width="170" SelectedDate="{Binding FilterToDate}"/>
+                <CheckBox IsChecked="{Binding OnlyUpcoming}" Content="Только будущие" Margin="14,0,14,0"/>
+                <Button Content="↻ Применить" Width="120" Height="36" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button Content="🗑 Отменить выбранную" Width="185" Height="36" Command="{Binding CancelSelectedAppointmentCommand}" Style="{StaticResource DangerButtonStyle}"/>
+            </WrapPanel>
+        </Border>
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding MyAppointments}" SelectedItem="{Binding SelectedAppointment}" Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70"/>
+                <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="*"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="130"/>
+                <DataGridTextColumn Header="Оплата" Binding="{Binding PaymentStatus}" Width="150"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding ServicePrice, StringFormat={}{0:F2} ₽}" Width="130"/>
+                <DataGridTextColumn Header="Оплачено" Binding="{Binding PaidAmount, StringFormat={}{0:F2} ₽}" Width="130"/>
+                <DataGridTextColumn Header="Остаток" Binding="{Binding RemainingAmount, StringFormat={}{0:F2} ₽}" Width="130"/>
+                <DataGridTextColumn Header="Дата и время" Binding="{Binding AppointmentDate, StringFormat={}{0:dd.MM.yyyy HH:mm}}" Width="180"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="3" Style="{StaticResource PremiumToolbarStyle}" Padding="12">
+            <WrapPanel>
+                <Button Content="💳 Оплатить" Width="160" Height="38" Command="{Binding PayOnlineCommand}" Style="{StaticResource SecondaryButtonStyle}"/>
+                <TextBlock Text="Запись будет отмечена как полностью оплаченная." VerticalAlignment="Center" Margin="12,0,0,0" Foreground="{StaticResource MutedText}"/>
+            </WrapPanel>
+        </Border>
+    </Grid>
+</Window>
+
